@@ -2,7 +2,8 @@
 
 A personal finance app for tracking income and expenses, with a monthly budget, spending insights and interactive charts. It runs entirely in the browser, with no backend and no build step, and saves your data in Local Storage.
 
-**Live demo:** [naughty000.github.io/Personal-Finance-Track](https://naughty000.github.io/Personal-Finance-Track/) (click **Load sample data** to see it with realistic numbers)
+**Live demo:** 
+https://github.com/user-attachments/assets/1dde1b1e-60a7-45ba-83e6-7ad1c86f1a2b
 
 **Stack:** React 18 · Chart.js 4 · Tailwind CSS · JavaScript (ES6+) · Font Awesome
 
