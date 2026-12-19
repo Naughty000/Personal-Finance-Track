@@ -1,111 +1,114 @@
 # Personal Finance Tracker
 
-A comprehensive React.js application for managing personal finances with interactive charts, expense tracking, and budget planning.
+A personal finance app for tracking income and expenses, with a monthly budget, spending insights and interactive charts. It runs entirely in the browser, with no backend and no build step, and saves your data in Local Storage.
 
-## 🚀 Features
+**Live demo:** [naughty000.github.io/Personal-Finance-Track](https://naughty000.github.io/Personal-Finance-Track/) (click **Load sample data** to see it with realistic numbers)
 
-### 📊 Financial Dashboard
-- Real-time balance calculation
-- Income vs. expense visualization
-- Monthly budget tracking with visual indicators
-- Interactive charts for financial trends
+**Stack:** React 18 · Chart.js 4 · Tailwind CSS · JavaScript (ES6+) · Font Awesome
 
-### 💰 Transaction Management
-- Add income and expense transactions
-- Edit/delete existing transactions
-- Categorize transactions (Food, Transport, Shopping, etc.)
-- Filter transactions by type and category
-- Data persistence using browser Local Storage
+## Screenshots
 
-### 📈 Data Visualization
-- Income trend line chart
-- Expense trend bar chart
-- Budget usage doughnut chart
-- Expense distribution pie chart by category
-- All charts powered by Chart.js
+<img src="images/dashboard.png" width="900" alt="Dashboard with balance, income, expenses and budget cards">
+<br>Dashboard
 
-### 🔄 Data Management
-- Import/Export functionality (JSON format)
-- Local Storage for data persistence
-- Responsive design for all devices
-- Clean, modern UI with Tailwind CSS
+<table>
+<tr>
+<td><img src="images/charts.png" width="440"><br>Charts</td>
+<td><img src="images/history.png" width="440"><br>Transaction history with search, filters and sorting</td>
+</tr>
+<tr>
+<td colspan="2"><img src="images/dark-mode.png" width="700"><br>Dark mode</td>
+</tr>
+</table>
 
-## 🛠️ Technologies Used
+## Features
 
-- **React.js** - Frontend framework for building interactive UI
-- **Chart.js** - Interactive charts and data visualization
-- **Tailwind CSS** - Utility-first CSS framework for styling
-- **Local Storage** - Browser-based data persistence
-- **HTML5** - Semantic markup and structure
-- **JavaScript (ES6+)** - Application logic and functionality
+**Dashboard**
+- Four summary cards: balance, total income, total expenses and monthly budget
+- Savings rate and a balance message that follows your numbers
+- **Month picker:** view all time or any single month, and every card, chart and list follows it
+- **Monthly budget** with a progress bar, the amount left, and a warning at 80% and an alert when you go over
+- Insight cards: top spending category, largest expense and average expense
 
-## 📋 Installation & Usage
+**Transactions**
+- Add income and expense transactions with a title, amount, category and date
+- Categories change with the type:
+  - Income: Salary, Freelance, Investment, Bonus, Other Income
+  - Expense: Food, Transport, Shopping, Entertainment, Bills, Healthcare, Education, Other
+- Edit a transaction (it loads into the form; press Escape or Cancel Edit to stop) or delete it
+- **Undo** a delete for a few seconds
+- **Search** by title or category
+- **Filter** by type and by any category, and **sort** by newest, oldest, highest or lowest amount
+- Input validation with clear messages
 
-1. **Clone or download** the project files
-2. **Open `index.html`** in your web browser
-3. **No additional installation required** - everything works directly in the browse
+**Charts (Chart.js)**
+- Income trend: line chart by month, in date order
+- Expense trend: bar chart by month
+- Budget usage: doughnut chart for the selected month
+- Expenses by category: pie chart
+- Dollar amounts in the tooltips, and a friendly placeholder when a chart has no data yet
 
+**Data**
+- Saves automatically to the browser's Local Storage
+- **Export** to JSON (backup) or CSV (opens in Excel or Google Sheets)
+- **Import** from JSON with checks: bad rows are skipped, unknown categories fall back to Other, and you confirm before your current data is replaced
+- **Load sample data** to try the app, and **Clear all** to start fresh (with a confirmation)
+- Dark mode that follows your system setting and remembers your choice
+- Responsive layout for desktop, tablet and mobile
 
+## How to use
 
-## 🎯 How to Use
+1. **Try it first:** click **Load sample data** to fill the app with three months of example transactions.
+2. **Add a transaction:** enter a title, amount, type, category and date, then click **Add Transaction**.
+3. **Set a budget:** change the number on the budget card. It compares against spending in the selected month.
+4. **Explore:** pick a month at the top right, search and filter the history, and watch the charts update.
+5. **Back up:** use **JSON** or **CSV** to export your data, and **Import** to load a JSON backup.
 
-1. **Add Transactions**
-   - Enter transaction title, amount, type (income/expense), category, and date
-   - Click "Add Transaction" to save
+## Run it locally
 
-2. **Monitor Finances**
-   - View current balance, total income, and total expenses
-   - Check monthly budget usage
-   - Analyze spending patterns through charts
+You need a local web server, because browsers will not let a page opened by double-clicking `index.html` load its own script. Any server works. With Python installed:
 
-3. **Manage Data**
-   - Filter transactions by type or category
-   - Edit or delete existing transactions
-   - Export your financial data as JSON
-   - Import previously saved data
+```bash
+git clone https://github.com/Naughty000/Personal-Finance-Track.git
+cd Personal-Finance-Track
+python -m http.server 8000
+```
 
-4. **Set Budget**
-   - Adjust monthly budget from the budget card
-   - Monitor spending against your budget in real-time
+Then open http://localhost:8000. (In VS Code, the Live Server extension does the same job.) React, Chart.js, Tailwind CSS and Font Awesome load from CDNs, so you need an internet connection.
 
-## 🔧 Key Features in Detail
+## Project structure
 
-### Interactive Charts
-- **Income Trend**: Line chart showing income over time
-- **Expense Trend**: Bar chart showing expense patterns
-- **Budget Usage**: Doughnut chart visualizing budget utilization
-- **Category Breakdown**: Pie chart showing expense distribution
+```
+Personal-Finance-Track/
+├── index.html    Page shell: loads the libraries from CDNs and mounts the app
+├── style.css     Custom styles: cards, forms, buttons, dark mode, responsive layout
+├── finance.js    The React app: state, transactions, budget, charts, import/export
+├── images/       README screenshots
+└── README.md
+```
 
-### Data Persistence
-- All data automatically saves to browser's Local Storage
-- Data persists between browser sessions
-- Import/Export functionality for backup and migration
+## Notes
 
-### Responsive Design
-- Works seamlessly on desktop, tablet, and mobile devices
-- Adaptive layout with Tailwind CSS
-- Touch-friendly interface for mobile users
+- Your data is stored only in your own browser. Clearing the site data deletes it, so use **Export** to keep a backup.
+- The budget is monthly: it is compared with the spending of one month, not your all-time total.
+- React and Babel run in the browser to keep the project to three files. A bigger version would move to Vite.
+- Data from an import is checked before it is used: amounts, dates, types and categories are validated, and text is always displayed as plain text.
 
-## 📱 Browser Support
+## What I learned
 
-- Chrome (recommended)
-- Firefox
-- Safari
-- Edge
-- Opera
+- Managing app state with React hooks (`useState`, `useEffect`, `useMemo`, `useRef`)
+- Deriving values (totals, charts, filtered lists) from one source of truth instead of storing copies
+- Drawing, updating and destroying charts with Chart.js
+- Validating data from files and from Local Storage before trusting it
+- Handling dates safely (local dates, month keys that sort correctly)
+- Building a responsive layout with Tailwind CSS and custom CSS, including a dark theme
 
-## 🤝 Contributing
+## Next steps
 
-Feel free to fork this project and submit pull requests. For major changes, please open an issue first to discuss what you would like to change.
+- [ ] Recurring transactions
+- [ ] Per-category budgets
+- [ ] Move to Vite and add automated tests
 
-## 📄 License
+## Author
 
-This project is open source and available for personal and educational use.
-
-## 👨‍💻 Author
-
-**Arooj Abbas** - Frontend Developer & React.js Specialist
-
-## 🚀 Quick Start
-
-Simply download the files and open `index.html` in your browser to start tracking your finances immediately!
+Arooj Abbas · [GitHub](https://github.com/Naughty000) · [LinkedIn](https://linkedin.com/in/arooj-abbas-80110a3a7)
