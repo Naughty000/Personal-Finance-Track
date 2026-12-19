@@ -3,22 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Personal Finance Tracker | React.js Application</title>
+    <meta name="description" content="Personal finance tracker: log income and expenses, plan a monthly budget and see your spending in charts. Runs in the browser and saves to local storage.">
+    <title>Personal Finance Tracker</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-   <link rel="icon" href="https://images.unsplash.com/photo-1574884280706-7342ca3d4231?q=80&w=811&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%B0%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="finance.css">
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js"></script>
 </head>
-<body class="bg-gray-50">
+<body>
     <div id="root"></div>
-    
+    <noscript>This app needs JavaScript to run.</noscript>
+
+    <script>
+        // Browsers block scripts loaded from file:// pages, so say what to do instead of showing a blank page
+        if (location.protocol === 'file:') {
+            var box = document.createElement('div');
+            box.style.cssText = 'max-width:560px;margin:15vh auto;padding:24px;font-family:system-ui,sans-serif;line-height:1.5;border:1px solid #e5e7eb;border-radius:16px;background:#fff;color:#111827';
+            box.innerHTML = '<h1 style="font-size:1.4rem;margin:0 0 8px">Open this app through a local server</h1>' +
+                '<p style="margin:0 0 12px">Browsers do not let a page opened from a file load its own script, so the tracker cannot start from here.</p>' +
+                '<p style="margin:0 0 4px">In this folder, run:</p>' +
+                '<pre style="background:#f1f5f9;padding:10px 12px;border-radius:8px;margin:0 0 12px">python -m http.server 8000</pre>' +
+                '<p style="margin:0">Then open <b>http://localhost:8000</b>. Or use the live demo: ' +
+                '<a href="https://naughty000.github.io/Personal-Finance-Track/">naughty000.github.io/Personal-Finance-Track</a>.</p>';
+            document.getElementById('root').appendChild(box);
+        }
+    </script>
+
     <script type="text/babel" src="finance.js"></script>
 </body>
 </html>
-
-
-
