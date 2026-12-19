@@ -8,18 +8,17 @@ A personal finance app for tracking income and expenses, with a monthly budget, 
 
 ## Screenshots
 
-<img src="images/dashboard.png" width="900" alt="Dashboard with balance, income, expenses and budget cards">
-<br>Dashboard
+**Dashboard** (shown in dark mode)
 
-<table>
-<tr>
-<td><img src="images/charts.png" width="440"><br>Charts</td>
-<td><img src="images/history.png" width="440"><br>Transaction history with search, filters and sorting</td>
-</tr>
-<tr>
-<td colspan="2"><img src="images/dark-mode.png" width="700"><br>Dark mode</td>
-</tr>
-</table>
+<img src="images/dashboard.png" width="700" alt="Dashboard with balance, income, expenses and budget cards, insights, charts, the add form and the history">
+
+**Charts:** budget usage for the month and expenses by category
+
+<img src="images/finance_tracker_chart.png" width="900" alt="Budget usage doughnut chart and expense by category pie chart">
+
+**Transaction history** with export, import, search, filters and sorting
+
+<img src="images/transaction_history.png" width="900" alt="Transaction history list with JSON, CSV, Import and Clear all buttons, a search box and filters">
 
 ## Features
 
