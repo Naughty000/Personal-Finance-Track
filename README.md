@@ -3,7 +3,9 @@
 A personal finance app for tracking income and expenses, with a monthly budget, spending insights and interactive charts. It runs entirely in the browser, with no backend and no build step, and saves your data in Local Storage.
 
 **Live demo:** 
-https://github.com/user-attachments/assets/1dde1b1e-60a7-45ba-83e6-7ad1c86f1a2b
+
+https://github.com/user-attachments/assets/fdec3479-86f7-413c-a2e1-3da30b90bf73
+
 
 **Stack:** React 18 · Chart.js 4 · Tailwind CSS · JavaScript (ES6+) · Font Awesome
 
